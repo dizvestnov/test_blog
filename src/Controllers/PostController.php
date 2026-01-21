@@ -39,6 +39,12 @@ class PostController
      */
     public function show(int $id): void
     {
+        if ($id <= 0) {
+            http_response_code(404);
+            echo 'Post not found';
+            return;
+        }
+
         $post = $this->postService->getPost($id);
         if (!$post) {
             http_response_code(404);

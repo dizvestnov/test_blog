@@ -17,7 +17,8 @@ try {
 
     $router->add('GET', '/category/{id}', function (array $params) {
         $controller = new CategoryController();
-        $controller->show((int) $params['id'], $_GET);
+        $query = filter_input_array(INPUT_GET, FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?: [];
+        $controller->show((int) $params['id'], $query);
     });
 
     $router->add('GET', '/post/{id}', function (array $params) {
@@ -27,7 +28,6 @@ try {
 
     $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
 } catch (\PDOException $e) {
-    $errorCode = $e->getCode();
     $errorMessage = $e->getMessage();
     $errorInfo = $e->errorInfo ?? [];
     $sqlState = $errorInfo[0] ?? '';

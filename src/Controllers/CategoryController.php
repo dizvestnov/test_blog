@@ -45,6 +45,12 @@ class CategoryController
      */
     public function show(int $id, array $query): void
     {
+        if ($id <= 0) {
+            http_response_code(404);
+            echo 'Category not found';
+            return;
+        }
+
         $category = $this->categoryService->getCategory($id);
         if (!$category) {
             http_response_code(404);
@@ -52,7 +58,9 @@ class CategoryController
             return;
         }
 
-        $sortBy = isset($query['sort']) && is_string($query['sort']) ? $query['sort'] : 'date';
+        $sortBy = isset($query['sort']) && is_string($query['sort']) && in_array($query['sort'], ['date', 'views'], true)
+            ? $query['sort']
+            : 'date';
         $page = max(1, (int) ($query['page'] ?? 1));
         $perPage = max(1, min(100, (int) ($query['perPage'] ?? 4)));
         
