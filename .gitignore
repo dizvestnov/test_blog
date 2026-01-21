@@ -1,0 +1,7 @@
+/vendor/
+/storage/cache/*
+/storage/compile/*
+/public/css/*.css
+/public/css/*.css.map
+.env
+!.env.example
